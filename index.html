@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d12">
+<title>TikTok Report Manager</title>
+<style>
+:root{--bg:#100d12;--panel:#1b161e;--panel2:#241c27;--red:#ed3548;--red2:#ff6471;--text:#f7f1f5;--muted:#b9aeb9;--line:#49303b;--green:#47d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29121b 0,#100d12 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#100d12cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ff6471,#8d1228);display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 0 24px #ed354844}.brand h1{font-size:17px;margin:0}.brand small{color:var(--muted)}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 60px}.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:12px 0 24px}.hero h2{margin:0 0 7px;font-size:clamp(24px,4vw,34px)}.hero p{margin:0;color:var(--muted);line-height:1.7}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--red);color:white;font-size:14px}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#4a1822;border:1px solid #8a2d3d}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}.card{background:linear-gradient(145deg,#211923,#18141b);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 10px 30px #0002}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:30px;font-weight:800;color:var(--red2);margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field textarea,.field select{background:#120f15;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}.toolbar input{flex:1;min-width:180px}.toolbar select{min-width:150px}.list{display:grid;gap:10px}.report{display:flex;align-items:center;gap:14px;justify-content:space-between}.report-main{min-width:0;flex:1}.report-main strong{display:block;overflow-wrap:anywhere}.report-main small{color:var(--muted);display:block;margin-top:5px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:12px;color:#ffd6dc;white-space:nowrap}.empty{text-align:center;padding:40px 15px;color:var(--muted)}.muted{color:var(--muted)}.row-actions{display:flex;gap:7px;align-items:center}.iconbtn{border:1px solid var(--line);background:#211923;color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer}.notice{margin-top:20px;padding:13px 15px;border-radius:13px;background:#211923;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.8}
+dialog{background:#1b161e;color:var(--text);border:1px solid #70404b;border-radius:18px;width:min(560px,calc(100% - 28px));padding:0;box-shadow:0 24px 90px #000b}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.modal-body{padding:18px 20px;display:grid;gap:13px}.field{display:grid;gap:7px}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea,.field select{width:100%}.field textarea{min-height:85px;resize:vertical}.modal-foot{display:flex;gap:9px;justify-content:flex-start;padding:0 20px 20px}.details{line-height:1.9;overflow-wrap:anywhere}.details b{color:#ff8792}.hidden{display:none!important}footer{text-align:center;color:#827782;font-size:12px;margin-top:30px}
+@media(max-width:650px){header{padding:14px 16px}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.report{align-items:flex-start}.row-actions{flex-direction:column}.report .pill{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">R</div><div><h1>TikTok Report Manager</h1><small>إدارة البلاغات والأدلة</small></div></div><span class="pill">WEB • v1.0</span></header>
+<main class="wrap">
+<section class="hero"><div><h2>مركز إدارة البلاغات</h2><p>نظّم البلاغات الموثّقة وتابع حالتها من لوحة واحدة.</p></div><button class="btn" id="addBtn">＋ إضافة سجل بلاغ</button></section>
+<section class="stats">
+<div class="card"><div class="stat-label">إجمالي السجلات</div><div class="stat-value" id="total">0</div></div>
+<div class="card"><div class="stat-label">قيد المتابعة</div><div class="stat-value" id="pending">0</div></div>
+<div class="card"><div class="stat-label">تمت المعالجة</div><div class="stat-value" id="done">0</div></div>
+</section>
+<section class="toolbar"><input id="search" type="search" placeholder="ابحث باسم المستخدم أو التصنيف…"><select id="statusFilter"><option value="">كل الحالات</option><option>مسودة</option><option>تم الإرسال</option><option>قيد المراجعة</option><option>تمت المعالجة</option><option>مرفوض</option></select><button class="btn secondary" id="exportBtn">تصدير CSV</button></section>
+<section class="list" id="reports"></section>
+<div class="notice">تنبيه: هذا الموقع أداة تنظيم محلية فقط؛ لا يتصل بتيك توك ولا يرسل بلاغات تلقائياً ولا يحظر الحسابات. استخدمه لتوثيق مخالفات حقيقية فقط، وتجنّب إدخال بيانات خاصة لا تحتاج إليها. البيانات محفوظة في متصفح هذا الجهاز.</div>
+<footer>CART3R • REPORT MANAGER — البيانات مخزنة محلياً عبر متصفحك</footer>
+</main>
+<dialog id="formDialog">
+<form id="reportForm">
+<div class="modal-head"><h3>إضافة سجل بلاغ</h3><button type="button" class="iconbtn" data-close>✕</button></div>
+<div class="modal-body">
+<div class="field"><label for="username">اسم المستخدم</label><input id="username" maxlength="80" required placeholder="@username"></div>
+<div class="field"><label for="url">رابط الحساب</label><input id="url" type="url" required placeholder="https://www.tiktok.com/@username"></div>
+<div class="field"><label for="category">نوع المخالفة</label><select id="category"><option>انتحال شخصية</option><option>تنمر أو مضايقة</option><option>احتيال</option><option>محتوى ضار</option><option>حقوق ملكية</option><option>أخرى</option></select></div>
+<div class="field"><label for="notes">ملاحظات ووقائع موثّقة</label><textarea id="notes" maxlength="1500" placeholder="اكتب وصفاً موضوعياً مختصراً…"></textarea></div>
+<div class="field"><label for="evidence">مرجع الدليل (رابط أو اسم ملف)</label><input id="evidence" maxlength="500" placeholder="رابط عام أو اسم ملف محفوظ لديك"></div>
+<div class="field"><label for="status">الحالة</label><select id="status"><option>مسودة</option><option>تم الإرسال</option><option>قيد المراجعة</option><option>تمت المعالجة</option><option>مرفوض</option></select></div>
+</div>
+<div class="modal-foot"><button class="btn" type="submit">حفظ السجل</button><button class="btn secondary" type="button" data-close>إلغاء</button></div>
+</form></dialog>
+<dialog id="detailDialog"><div class="modal-head"><h3>تفاصيل السجل</h3><button class="iconbtn" data-close>✕</button></div><div class="modal-body details" id="detailContent"></div><div class="modal-foot"><button class="btn secondary" data-close>إغلاق</button></div></dialog>
+<script>
+const KEY='cart3r_tiktok_report_manager_v1';
+let reports=load();
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(reports));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('total').textContent=reports.length;
+ $('pending').textContent=reports.filter(r=>['تم الإرسال','قيد المراجعة'].includes(r.status)).length;
+ $('done').textContent=reports.filter(r=>r.status==='تمت المعالجة').length;
+ const q=$('search').value.trim().toLowerCase(), st=$('statusFilter').value;
+ const filtered=reports.filter(r=>(!st||r.status===st)&&(`${r.username} ${r.category}`.toLowerCase().includes(q)));
+ $('reports').innerHTML=filtered.length?filtered.map(r=>`
+ <article class="card report"><div class="report-main"><strong>@${esc(r.username)}</strong><small>${esc(r.category)} • ${esc(r.date)}</small><small>${esc(r.status)}</small></div><span class="pill">${esc(r.status)}</span><div class="row-actions"><button class="iconbtn" data-view="${r.id}">التفاصيل</button><button class="iconbtn" data-delete="${r.id}" aria-label="حذف">حذف</button></div></article>`).join(''):'<div class="card empty">لا توجد سجلات مطابقة.</div>';
+}
+$('addBtn').onclick=()=>{$('reportForm').reset();$('formDialog').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('reportForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const url=$('url').value.trim();
+ if(!/^https:\/\/(www\.)?tiktok\.com\//i.test(url)){alert('أدخل رابط TikTok صحيحاً يبدأ بـ https://www.tiktok.com/');return}
+ reports.unshift({id:Date.now(),username:$('username').value.trim().replace(/^@/,''),url,category:$('category').value,notes:$('notes').value.trim(),evidence:$('evidence').value.trim(),status:$('status').value,date:new Date().toLocaleString('ar')});
+ save();$('formDialog').close();
+});
+$('reports').addEventListener('click',e=>{
+ const del=e.target.closest('[data-delete]'), view=e.target.closest('[data-view]');
+ if(del){if(confirm('هل تريد حذف هذا السجل؟')){reports=reports.filter(r=>r.id!==Number(del.dataset.delete));save()}}
+ if(view){const r=reports.find(x=>x.id===Number(view.dataset.view));if(!r)return;
+ $('detailContent').innerHTML=`<div><b>الحساب:</b> @${esc(r.username)}</div><div><b>الرابط:</b> <a target="_blank" rel="noopener noreferrer" href="${esc(r.url)}" style="color:#ff8792">فتح الحساب</a></div><div><b>التصنيف:</b> ${esc(r.category)}</div><div><b>الحالة:</b> ${esc(r.status)}</div><div><b>التاريخ:</b> ${esc(r.date)}</div><div><b>الملاحظات:</b><br>${esc(r.notes||'لا توجد')}</div><div><b>مرجع الدليل:</b><br>${esc(r.evidence||'غير محدد')}</div><label class="field"><span>تحديث الحالة</span><select id="detailStatus">${['مسودة','تم الإرسال','قيد المراجعة','تمت المعالجة','مرفوض'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label><button class="btn" id="updateStatus">حفظ الحالة</button>`;
+ $('detailDialog').showModal();
+ $('updateStatus').onclick=()=>{r.status=$('detailStatus').value;save();$('detailDialog').close()};
+ }
+});
+$('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
+$('exportBtn').onclick=()=>{
+ const cols=['username','url','category','notes','evidence','status','date'];
+ const csv=[cols.join(','),...reports.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tiktok-report-records.csv';a.click();URL.revokeObjectURL(a.href);
+};
+render();
+</script>
+</body></html>
